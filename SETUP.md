@@ -165,6 +165,7 @@ status line shows the unread count, and clicking it opens the backlog.
 | `git`   | `git`        | none (config only) |
 | `ranger`| `ranger`     | none |
 | `rbw`   | `rbw`        | Bitwarden CLI client — the config is per host (`host-<hostname>/.config/rbw/config.json`), so each machine can use its own account. Run `rbw login` once on each machine |
+| `vt3270`| — (from `~/projects/vt3270`: `cargo install --path crates/vt3270 --root ~/.local --locked`, binary in `~/.local/bin`) | none (config only) |
 | `bin`   | —            | scripts land on `~/.local/...`; ensure `~/.local/bin` and `~/.local/scripts` are on `PATH` (handled in `.zshrc`) |
 
 ---

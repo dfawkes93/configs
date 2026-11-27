@@ -1,0 +1,28 @@
+# vt3270 configuration (stowed to ~/.config/vt3270/config.toml).
+# Full option list: ~/projects/vt3270/examples/config.toml
+
+[options]
+# Default screen size for new connections, fixed for the life of a connection
+# (same as c3270.model + c3270.oversize). Matches ~/21csw.c3270 (oversize 132x58),
+# so TSO sessions started from c3270 can be reconnected.
+# Override per connection with -m, or per profile with model = "...".
+model = "132x58"
+
+# <leader> in the [keys] tables below.
+leader = "<Space>"
+
+# Keys from ~/c3270.keymap. These work in every mode, as in c3270.
+[keys.all]
+"<End>" = "erase-eof"        # EraseEOF()
+"<Del>" = "backspace"        # Erase(): erase the character to the left
+"<C-q>" = "attn"             # Attn()
+"<C-c>x" = ":qa"             # Exit(-force)
+# Ctrl-c h/m/l (MoveCursor) are not needed: use H, M and L in Normal mode.
+
+# The swap1-swap5 macros from the c3270 profiles, on the leader (Normal mode).
+[keys.normal]
+"<leader>1" = "home; type swap 1; enter"
+"<leader>2" = "home; type swap 2; enter"
+"<leader>3" = "home; type swap 3; enter"
+"<leader>4" = "home; type swap 4; enter"
+"<leader>5" = "home; type swap 5; enter"
