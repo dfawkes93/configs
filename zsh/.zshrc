@@ -34,6 +34,10 @@ zsh_add_file "zsh-prompt"
 export EDITOR="nvim"
 export SUDO_ASKPASS="$HOME/.local/scripts/sudo-askpass"
 
+# less: render markdown with glow via bin/scripts/lessfilter; -R keeps colour
+export LESSOPEN="|$HOME/.local/scripts/lessfilter %s"
+export LESS="-R"
+
 zsh_add_file "zsh-local"
 zsh_add_file "zsh-secrets"
 

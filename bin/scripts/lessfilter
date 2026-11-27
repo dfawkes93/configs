@@ -1,0 +1,21 @@
+#!/bin/sh
+# LESSOPEN input preprocessor: render markdown with glow, pass everything
+# else through untouched.
+#
+# Used as  LESSOPEN='|lessfilter %s'  (see zsh/.zshrc). Exiting non-zero
+# without output tells less to show the original file as usual. To read
+# raw markdown, bypass the filter:  LESSOPEN= less file.md
+
+case "$1" in
+    *.md|*.markdown) ;;
+    *) exit 1 ;;
+esac
+
+command -v glow >/dev/null 2>&1 || exit 1
+
+# less runs us with stdout on a pipe, so ask the controlling tty for width.
+cols=$( { stty size </dev/tty; } 2>/dev/null | cut -d' ' -f2)
+
+# -s dark forces styled output; glow would otherwise drop colour on a pipe.
+# </dev/null: glow prefers piped stdin over the file argument.
+exec glow -s dark -w "${cols:-100}" "$1" </dev/null
